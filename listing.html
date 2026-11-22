@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fi">
 <head>
@@ -8,24 +7,106 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <a href="#main" class="skip-link">Siirry pääsisältöön</a>
+
     <header>
         <h1>Tassula ry</h1>
+        <p>Kotia odottavat eläimet ansaitsevat uuden mahdollisuuden.</p>
+
         <nav aria-label="Päävalikko">
             <ul>
                 <li><a href="index.html">Etusivu</a></li>
-                <li><a href="listing.html" aria-current="page">Eläimet</a></li>
-                <li><a href="about.html">Adoptio</a></li>
+                <li><a href="about.html">Meistä</a></li>
+                <li><a href="listing.html">Eläimet</a></li>
                 <li><a href="contact.html">Yhteystiedot</a></li>
             </ul>
         </nav>
     </header>
+
     <main id="main">
         <h2>Kotia etsivät eläimet</h2>
-        <p>Tutustu eläimiin, jotka etsivät uutta kotia.</p>
+
+        <label for="search">Hae eläintä:</label>
+        <input
+            type="text"
+            id="search"
+            placeholder="Kirjoita eläimen nimi..."
+        >
+
+        <p id="status">Näytetään 6 eläintä</p>
+
+        <section id="animals">
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1778640954546-d6d22b31f931?auto=format&fit=crop&w=600&q=80"
+                     alt="Rex-koira">
+                <h3>Rex</h3>
+                <p>Koira, 3 vuotta</p>
+                <a href="https://unsplash.com/photos/small-white-dog-looks-up-at-person-in-grassy-park-3ufSLMBdOTQ" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1793923790533-aac19c20254f?auto=format&fit=crop&w=600&q=80"
+                     alt="Bella-koira">
+                <h3>Bella</h3>
+                <p>Koira, 2 vuotta</p>
+                <a href="https://unsplash.com/photos/tan-dog-with-brown-eyes-4IPWav89giA" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1792692871478-5d3fa1e49e4b?auto=format&fit=crop&w=600&q=80"
+                     alt="Musti-koira">
+                <h3>Musti</h3>
+                <p>Koira, 5 vuotta</p>
+                <a href="https://unsplash.com/photos/merle-border-collie-in-snow-Yy0Od7tgVjE" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1791267196505-87e596fd2ae5?auto=format&fit=crop&w=600&q=80"
+                     alt="Luna-kissa">
+                <h3>Luna</h3>
+                <p>Kissa, 1 vuosi</p>
+                <a href="https://unsplash.com/photos/calico-cat-in-green-plants-rYuNP5BKa4I" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1794554696824-c9293e1459bf?auto=format&fit=crop&w=600&q=80"
+                     alt="Misu-kissa">
+                <h3>Misu</h3>
+                <p>Kissa, 4 vuotta</p>
+                <a href="https://unsplash.com/photos/brown-tabby-cat-resting-7eO6XZReee0" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+            <article class="animal-card">
+                <img src="https://images.unsplash.com/photo-1794316011324-01cb79f258c8?auto=format&fit=crop&w=600&q=80"
+                     alt="Nöpö-kissa">
+                <h3>Nöpö</h3>
+                <p>Kissa, 2 vuotta</p>
+                <a href="https://unsplash.com/photos/grey-kitten-playing-with-hanging-toy-FtDAbmmGnCs" target="_blank">
+                    Kuvan lähde
+                </a>
+            </article>
+
+        </section>
     </main>
+
     <footer>
         <p>&copy; 2026 Tassula ry</p>
+        <p>Eläimille uusi mahdollisuus ja rakastava koti.</p>
     </footer>
+
+    <script src="script.js" defer></script>
+
 </body>
 </html>

@@ -1,47 +1,63 @@
 
 # Tassula ry – Moodboard
 
-## Sivuston tyyli
+## 1. Sivuston visuaalinen tyyli
 
-Tassulan sivuston ulkoasun tavoitteena on
-luoda lämmin, turvallinen ja helposti
-lähestyttävä tunnelma.
+Tassulan sivuston tavoitteena on luoda lämmin,
+turvallinen ja helposti lähestyttävä tunnelma.
+Ulkoasu on luonnollinen ja rauhallinen, jotta
+eläinten esittely ja kuvat ovat pääosassa.
 
-Sivuston tarkoituksena on auttaa kodittomia
-eläimiä löytämään uusi koti.
+## 2. Värimaailma
 
-## Värit
+Asiakkaan määrittelemät värit:
 
 - Tausta: #f3ead8 (vanhan paperin beige)
 - Teksti: #2e2a24 (tumma ruskea)
 - Korostus: #8a5a2b (nahanruskea)
 
-Värimaailma luo luonnollisen ja lämpimän
-vaikutelman. Se sopii eläinsuojeluyhdistyksen
-toimintaan ja asiakkaan toivomaan tyyliin.
+Päätekstin ja taustan kontrastisuhde on 11.93:1.
+Korostusvärin ja taustan kontrastisuhde on 4.91:1.
 
-## Fontit
+Molemmat ylittävät WCAG AA -vaatimuksen 4.5:1
+tavalliselle tekstille.
 
-- Otsikot: Georgia
-- Leipäteksti: Arial
+## 3. Typografia
 
-Georgia tuo sivustoon persoonallisuutta.
-Arial on selkeä ja helposti luettava.
+Otsikoissa käytetään Georgia-fonttia ja
+leipätekstissä Arial-fonttia.
 
-## Käyttökokemus
+Georgia tuo sivustoon persoonallisuutta,
+ja Arial tekee tekstistä helposti luettavaa.
 
-Sivuston navigaatio on yksinkertainen.
-Käyttäjä löytää helposti kotia etsivät eläimet,
-adoptiotiedot ja yhteystiedot.
+## 4. Käyttökokemus
 
-Sivusto mukautuu eri näyttökokoihin.
-Myös näppäimistöllä ja ruudunlukijalla
-käyttäminen on huomioitu.
+Navigaatio pidetään yksinkertaisena ja
+samanlaisena kaikilla sivuilla.
 
-## Tumma tila
+Sivusto mukautuu pieniin ja suuriin näyttöihin.
+Käytössä huomioidaan myös näppäimistö,
+ruudunlukijat ja näkyvä fokus.
 
-Sivusto seuraa käyttöjärjestelmän
-vaalean ja tumman tilan asetusta.
+Sivustolla eläinten kuvat ja esittelyt
+ovat tärkeässä asemassa.
 
-Tummassa tilassa tausta vaihtuu tummaksi
-ja tekstit vaaleiksi.
+## 5. Moodboard-referenssit
+
+Seuraavia lähteitä käytetään visuaalisena
+inspiraationa:
+
+1. Eläinsuojelun visuaalinen ilme:
+   https://unsplash.com/s/photos/animal-shelter
+
+2. Koirien esittelykuvat:
+   https://unsplash.com/s/photos/dogs
+
+3. Kissojen esittelykuvat:
+   https://unsplash.com/s/photos/cats
+
+4. Eläinsuojelun valokuvaus:
+   https://www.pexels.com/search/animal%20shelter/
+
+5. Typografian inspiraatio:
+   https://fonts.google.com/
