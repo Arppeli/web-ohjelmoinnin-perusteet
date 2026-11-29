@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fi">
 <head>
@@ -8,10 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <a href="#main" class="skip-link">Siirry pääsisältöön</a>
+
     <header>
+
         <h1>Tassula ry</h1>
+
         <p>Kotia odottavat eläimet ansaitsevat uuden mahdollisuuden.</p>
+
+        <button popovertarget="menu">
+            Valikko
+        </button>
+
+        <div id="menu" popover>
+            <p><a href="index.html">Etusivu</a></p>
+            <p><a href="about.html">Meistä</a></p>
+            <p><a href="listing.html">Eläimet</a></p>
+            <p><a href="contact.html">Yhteystiedot</a></p>
+        </div>
 
         <nav aria-label="Päävalikko">
             <ul>
@@ -21,15 +35,32 @@
                 <li><a href="contact.html">Yhteystiedot</a></li>
             </ul>
         </nav>
+
     </header>
+
     <main id="main">
+
         <h2>Eläimen adoptio</h2>
-        <p>Täältä löydät tietoa eläimen adoptoinnista.</p>
+
+        <p>
+            Täältä löydät tietoa eläimen adoptoinnista.
+        </p>
+
+        <h3>Miten adoptio toimii?</h3>
+
+        <ol>
+            <li>Tutustu kotia etsiviin eläimiin.</li>
+            <li>Ota yhteyttä Tassula ry:hyn.</li>
+            <li>Sovi tapaaminen.</li>
+            <li>Viimeistele adoptioprosessi.</li>
+        </ol>
+
     </main>
 
     <footer>
         <p>&copy; 2026 Tassula ry</p>
         <p>Eläimille uusi mahdollisuus ja rakastava koti.</p>
     </footer>
+
 </body>
 </html>
