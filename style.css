@@ -1,4 +1,3 @@
-
 /* =========================
    TASSULA RY - YHTEINEN CSS
    ========================= */
@@ -277,4 +276,53 @@ footer {
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 10px;
+}
+
+/* E4: lataus, virhe ja puuttuva kuva */
+
+[hidden] {
+    display: none !important;
+}
+
+.animal-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 250px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px dashed var(--color-border);
+    text-align: center;
+    padding: var(--space-medium);
+}
+
+#error {
+    padding: var(--space-medium);
+    margin: var(--space-medium) 0;
+    border: 2px solid var(--color-accent);
+    border-radius: 8px;
+    background-color: var(--color-surface);
+}
+
+#loadMore {
+    margin-top: var(--space-medium);
+}
+
+
+/* Adoptoidut eläimet */
+
+.animal-card--adopted img,
+.animal-card--adopted .animal-placeholder {
+    opacity: 0.6;
+}
+
+.animal-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    font-weight: bold;
+    font-size: 0.9rem;
 }

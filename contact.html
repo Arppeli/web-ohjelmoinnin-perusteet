@@ -30,7 +30,7 @@
                 <li><a href="index.html">Etusivu</a></li>
                 <li><a href="about.html">Meistä</a></li>
                 <li><a href="listing.html">Eläimet</a></li>
-                <li><a href="contact.html">Yhteystiedot</a></li>
+                <li><a href="contact.html" aria-current="page">Yhteystiedot</a></li>
             </ul>
         </nav>
     </header>
@@ -73,13 +73,18 @@
 
         <div id="formStatus" role="status" aria-live="polite"></div>
 
+        <section aria-labelledby="hoursHeading">
+            <h3 id="hoursHeading">Aukioloajat</h3>
+            <div id="customerInfo" aria-live="polite">Ladataan…</div>
+        </section>
+
     </main>
 
     <footer>
         <p>&copy; 2026 Tassula ry</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
