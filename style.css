@@ -326,3 +326,50 @@ footer {
     font-weight: bold;
     font-size: 0.9rem;
 }
+
+
+/* Yhteyslomake: sama asettelu jokaiselle kentälle, ei hyppimistä */
+
+:root {
+    --color-error: #9b1c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-error: #ff9f8f;
+    }
+}
+
+.form-field {
+    margin-bottom: var(--space-medium);
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    margin: 0;
+}
+
+/* Virheelle varataan tila, jotta rivit eivät hypi virheen ilmestyessä */
+.field-error {
+    display: block;
+    min-height: 1.6em;
+    color: var(--color-error);
+    font-weight: bold;
+}
+
+[aria-invalid="true"] {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 1px var(--color-error);
+}
+
+#formStatus {
+    margin-top: var(--space-medium);
+    font-weight: bold;
+}

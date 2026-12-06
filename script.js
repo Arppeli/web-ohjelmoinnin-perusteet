@@ -5,6 +5,14 @@
 const API_BASE = "https://vectorsigma.org/briefer/api/v1";
 const CUSTOMER_ID = "5"; // oma asiakasnumerosi
 
+// Omat eläinkuvat: lataa kuvat images/-kansioon ja lisää rivi eläimen id:llä.
+// Jos kuvaa ei löydy, käytetään rajapinnan omaa kuvaa.
+// Esimerkki:
+//   a1: { src: "images/a1.jpg", credit: "Kuvaajan nimi / Unsplash",
+//         url: "https://unsplash.com/photos/..." },
+const OWN_IMAGES = {
+};
+
 const MAX_RETRIES = 3; // 429-vastauksen uudelleenyritykset
 const MAX_WAIT_MS = 10000; // pisin odotus yhden yrityksen välillä
 
@@ -126,6 +134,7 @@ if (animalsEl) {
     let nextUrl = null;
     let failedUrl = null;
     let loading = false;
+    let queuedMore = false;
     let total = null;
 
     function setStatus(message) {
@@ -144,17 +153,26 @@ if (animalsEl) {
         return div;
     }
 
-    function createImage(src, alt) {
-        if (!src) return createPlaceholder();
+    // Kokeilee kuvia järjestyksessä; jos mikään ei lataudu, näytetään varateksti
+    function createImage(sources, alt) {
+        const list = sources.filter(Boolean);
+        if (list.length === 0) return createPlaceholder();
 
         const img = document.createElement("img");
         img.alt = alt;
         img.loading = "lazy";
-        img.src = src;
 
-        // Jos kuva ei lataudu, näytetään varakuva rikkinäisen kuvan sijaan
-        img.addEventListener("error", () => img.replaceWith(createPlaceholder()));
+        let index = 0;
+        img.addEventListener("error", () => {
+            index++;
+            if (index < list.length) {
+                img.src = list[index];
+            } else {
+                img.replaceWith(createPlaceholder());
+            }
+        });
 
+        img.src = list[0];
         return img;
     }
 
@@ -211,8 +229,10 @@ if (animalsEl) {
         const card = document.createElement("article");
         card.className = "animal-card" + (adopted ? " animal-card--adopted" : "");
 
+        const own = OWN_IMAGES[item.id] || null;
+
         card.append(createImage(
-            clean(item.image),
+            [own && own.src, clean(item.image)],
             kind ? `${name}, ${kind}` : name
         ));
 
@@ -240,6 +260,15 @@ if (animalsEl) {
             }
         }
 
+        if (own && own.credit && /^https?:\/\//.test(own.url || "")) {
+            const link = document.createElement("a");
+            link.href = own.url;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = `Kuva: ${own.credit}`;
+            card.append(link);
+        }
+
         return card;
     }
 
@@ -260,7 +289,8 @@ if (animalsEl) {
 
         animalsEl.replaceChildren(...visible.map(createCard));
 
-        loadMoreBtn.hidden = !nextUrl || loading;
+        // Nappi pysyy näkyvissä latauksen ajan; se piilotetaan vasta, kun sivuja ei ole enää
+        loadMoreBtn.hidden = !nextUrl;
 
         if (loading) return;
 
@@ -284,7 +314,7 @@ if (animalsEl) {
         if (loading) return;
 
         loading = true;
-        loadMoreBtn.hidden = true;
+        loadMoreBtn.setAttribute("aria-busy", "true");
         errorBox.hidden = true;
         setStatus("Ladataan…");
 
@@ -309,13 +339,26 @@ if (animalsEl) {
             errorBox.hidden = false;
         } finally {
             loading = false;
+            loadMoreBtn.removeAttribute("aria-busy");
         }
 
         render();
+
+        // Jos "Näytä lisää" painettiin kesken latauksen, haetaan seuraava sivu nyt
+        if (queuedMore) {
+            queuedMore = false;
+            if (nextUrl && !failedUrl) loadPage(nextUrl);
+        }
     }
 
     searchInput.addEventListener("input", render);
-    loadMoreBtn.addEventListener("click", () => loadPage(nextUrl));
+    loadMoreBtn.addEventListener("click", () => {
+        if (loading) {
+            queuedMore = true; // painallus ei katoa, vaikka edellinen lataus kesken
+            return;
+        }
+        if (nextUrl) loadPage(nextUrl);
+    });
     retryBtn.addEventListener("click", () => loadPage(failedUrl));
 
     loadPage(itemsUrl());
@@ -397,45 +440,86 @@ const form = document.getElementById("contactForm");
 
 if (form) {
 
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const formStatus = document.getElementById("formStatus");
+
+    const fields = [
+        {
+            input: document.getElementById("name"),
+            error: document.getElementById("nameError"),
+            validate: value => value.trim() === "" ? "Anna nimi." : ""
+        },
+        {
+            input: document.getElementById("email"),
+            error: document.getElementById("emailError"),
+            validate: value => {
+                if (value.trim() === "") return "Anna sähköpostiosoite.";
+                if (!EMAIL_PATTERN.test(value.trim())) {
+                    return "Anna sähköpostiosoite muodossa nimi@esimerkki.fi.";
+                }
+                return "";
+            }
+        },
+        {
+            input: document.getElementById("message"),
+            error: document.getElementById("messageError"),
+            validate: value => value.trim() === "" ? "Kirjoita viesti." : ""
+        }
+    ];
+
+    // Näyttää tai tyhjentää kentän virheen ja merkitsee kentän ei-kelvolliseksi
+    function showFieldError(field, message) {
+        field.error.textContent = message;
+        if (message) {
+            field.input.setAttribute("aria-invalid", "true");
+        } else {
+            field.input.removeAttribute("aria-invalid");
+        }
+    }
+
+    // Virhe katoaa heti, kun kenttä korjataan
+    fields.forEach(field => {
+        field.input.addEventListener("input", () => {
+            if (field.input.getAttribute("aria-invalid") === "true") {
+                showFieldError(field, field.validate(field.input.value));
+            }
+        });
+    });
+
     form.addEventListener("submit", function (e) {
 
         e.preventDefault();
 
-        const name = document.getElementById("name");
-        const email = document.getElementById("email");
-        const message = document.getElementById("message");
-
-        const nameError = document.getElementById("nameError");
-        const emailError = document.getElementById("emailError");
-        const messageError = document.getElementById("messageError");
-        const formStatus = document.getElementById("formStatus");
-
-        nameError.textContent = "";
-        emailError.textContent = "";
-        messageError.textContent = "";
         formStatus.textContent = "";
 
-        if (name.value.trim() === "") {
-            nameError.textContent = "Anna nimi";
-            name.focus();
+        let firstInvalid = null;
+
+        fields.forEach(field => {
+            const message = field.validate(field.input.value);
+            showFieldError(field, message);
+            if (message && !firstInvalid) firstInvalid = field.input;
+        });
+
+        // Kaikki virheet näytetään kerralla, ja fokus siirtyy ensimmäiseen virheeseen
+        if (firstInvalid) {
+            firstInvalid.focus();
             return;
         }
 
-        if (email.value.trim() === "") {
-            emailError.textContent = "Anna sähköposti";
-            email.focus();
-            return;
+        const name = fields[0].input.value.trim();
+        const email = fields[1].input.value.trim();
+
+        try {
+            localStorage.setItem("contactName", name);
+            localStorage.setItem("contactEmail", email);
+        } catch (error) {
+            // Tallennus ei ole välttämätön; lomake toimii ilman sitä
         }
 
-        if (message.value.trim() === "") {
-            messageError.textContent = "Kirjoita viesti";
-            message.focus();
-            return;
-        }
-
-        localStorage.setItem("contactName", name.value);
-        localStorage.setItem("contactEmail", email.value);
-
-        formStatus.textContent = "Lomake valmis lähetettäväksi.";
+        // Yhteenveto live-alueelle ilman sivun latausta
+        setTimeout(() => {
+            formStatus.textContent =
+                `Lomake valmis lähetettäväksi. Nimi: ${name}, sähköposti: ${email}.`;
+        }, 50);
     });
 }

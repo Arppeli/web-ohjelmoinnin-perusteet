@@ -14,17 +14,6 @@
         <h1>Tassula ry</h1>
         <p>Kotia odottavat eläimet ansaitsevat uuden mahdollisuuden.</p>
 
-        <button popovertarget="menu">
-            Valikko
-        </button>
-
-        <div id="menu" popover>
-            <p><a href="index.html">Etusivu</a></p>
-            <p><a href="about.html">Meistä</a></p>
-            <p><a href="listing.html">Eläimet</a></p>
-            <p><a href="contact.html">Yhteystiedot</a></p>
-        </div>
-
         <nav aria-label="Päävalikko">
             <ul>
                 <li><a href="index.html">Etusivu</a></li>
@@ -40,32 +29,34 @@
 
         <form id="contactForm" novalidate>
 
-            <label for="name">Nimi</label>
-            <input
-                type="text"
-                id="name"
-                aria-describedby="nameError">
-            <span id="nameError"></span>
+            <div class="form-field">
+                <label for="name">Nimi</label>
+                <input
+                    type="text"
+                    id="name"
+                    autocomplete="name"
+                    aria-describedby="nameError">
+                <span id="nameError" class="field-error"></span>
+            </div>
 
-            <br><br>
+            <div class="form-field">
+                <label for="email">Sähköposti</label>
+                <input
+                    type="email"
+                    id="email"
+                    autocomplete="email"
+                    aria-describedby="emailError">
+                <span id="emailError" class="field-error"></span>
+            </div>
 
-            <label for="email">Sähköposti</label>
-            <input
-                type="email"
-                id="email"
-                aria-describedby="emailError">
-            <span id="emailError"></span>
-
-            <br><br>
-
-            <label for="message">Viesti</label>
-            <textarea
-                id="message"
-                rows="5"
-                aria-describedby="messageError"></textarea>
-            <span id="messageError"></span>
-
-            <br><br>
+            <div class="form-field">
+                <label for="message">Viesti</label>
+                <textarea
+                    id="message"
+                    rows="5"
+                    aria-describedby="messageError"></textarea>
+                <span id="messageError" class="field-error"></span>
+            </div>
 
             <button type="submit">Lähetä</button>
 
@@ -75,13 +66,14 @@
 
         <section aria-labelledby="hoursHeading">
             <h3 id="hoursHeading">Aukioloajat</h3>
-            <div id="customerInfo" aria-live="polite">Ladataan…</div>
+            <div id="customerInfo">Ladataan…</div>
         </section>
 
     </main>
 
     <footer>
         <p>&copy; 2026 Tassula ry</p>
+        <p>Eläimille uusi mahdollisuus ja rakastava koti.</p>
     </footer>
 
     <script src="script.js" defer></script>
