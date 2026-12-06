@@ -4,6 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yhteystiedot - Tassula ry</title>
+    
+    <meta name="description" content="Ota yhteyttä Tassula ry:hyn lomakkeella ja katso aukioloajat.">
+    <link rel="canonical" href="https://arppeli.github.io/web-ohjelmoinnin-perusteet/contact.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tassula ry">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:title" content="Yhteystiedot - Tassula ry">
+    <meta property="og:description" content="Ota yhteyttä Tassula ry:hyn lomakkeella ja katso aukioloajat.">
+    <meta property="og:url" content="https://arppeli.github.io/web-ohjelmoinnin-perusteet/contact.html">
+    <meta property="og:image" content="https://arppeli.github.io/web-ohjelmoinnin-perusteet/og-image.png">
+    <meta property="og:image:alt" content="Tassula ry – kotia odottavat eläimet">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -66,7 +81,12 @@
 
         <section aria-labelledby="hoursHeading">
             <h3 id="hoursHeading">Aukioloajat</h3>
-            <div id="customerInfo">Ladataan…</div>
+            <div id="customerInfo"></div>
+            <noscript>
+                <p class="noscript-note">
+                    Aukioloajat ja yhteydenottolomake toimivat vain, kun JavaScript on käytössä.
+                </p>
+            </noscript>
         </section>
 
     </main>

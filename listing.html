@@ -9,6 +9,21 @@
 
     <title>Kotia etsivät eläimet - Tassula ry</title>
 
+    
+    <meta name="description" content="Tutustu Tassula ry:n kotia etsiviin eläimiin: kissoihin, koiriin ja pienempiin lemmikkeihin. Hae nimellä ja katso, ketkä ovat jo löytäneet kodin.">
+    <link rel="canonical" href="https://arppeli.github.io/web-ohjelmoinnin-perusteet/listing.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tassula ry">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:title" content="Kotia etsivät eläimet - Tassula ry">
+    <meta property="og:description" content="Tutustu Tassula ry:n kotia etsiviin eläimiin: kissoihin, koiriin ja pienempiin lemmikkeihin. Hae nimellä ja katso, ketkä ovat jo löytäneet kodin.">
+    <meta property="og:url" content="https://arppeli.github.io/web-ohjelmoinnin-perusteet/listing.html">
+    <meta property="og:image" content="https://arppeli.github.io/web-ohjelmoinnin-perusteet/og-image.png">
+    <meta property="og:image:alt" content="Tassula ry – kotia odottavat eläimet">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -45,6 +60,16 @@
 
         <h2>Kotia etsivät eläimet</h2>
 
+        <noscript>
+            <p class="noscript-note">
+                Eläinlista haetaan JavaScriptillä, joten se näkyy vain, kun JavaScript on käytössä.
+                Voit silti <a href="contact.html">ottaa yhteyttä</a> ja kysyä kotia etsivistä eläimistä
+                tai lukea <a href="about.html">adoptio-ohjeet</a>.
+            </p>
+        </noscript>
+
+        <div id="searchTools" hidden>
+
         <label for="search">Hae eläintä:</label>
 
         <input
@@ -53,9 +78,9 @@
             placeholder="Kirjoita eläimen nimi..."
         >
 
-        <p id="status" role="status" aria-live="polite">
-            Ladataan…
-        </p>
+        </div>
+
+        <p id="status" role="status" aria-live="polite"></p>
 
         <div id="error" role="alert" hidden>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arppeli.github.io/web-ohjelmoinnin-perusteet/sitemap.xml
