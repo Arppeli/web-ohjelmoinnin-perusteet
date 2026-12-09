@@ -130,6 +130,10 @@ if (animalsEl) {
     const retryBtn = document.querySelector("#retry");
     const loadMoreBtn = document.querySelector("#loadMore");
 
+    // Haku toimii vain JavaScriptillä, joten näytetään se vasta nyt
+    const searchTools = document.querySelector("#searchTools");
+    if (searchTools) searchTools.hidden = false;
+
     let allItems = [];
     let nextUrl = null;
     let failedUrl = null;
@@ -154,13 +158,18 @@ if (animalsEl) {
     }
 
     // Kokeilee kuvia järjestyksessä; jos mikään ei lataudu, näytetään varateksti
-    function createImage(sources, alt) {
+    function createImage(sources, alt, eager) {
         const list = sources.filter(Boolean);
         if (list.length === 0) return createPlaceholder();
 
         const img = document.createElement("img");
         img.alt = alt;
-        img.loading = "lazy";
+        // Mitat estävät sivun hyppäämisen kuvien latautuessa (CSS rajaa korkeuden 250 px)
+        img.width = 600;
+        img.height = 250;
+        img.decoding = "async";
+        // Ensimmäisen näkymän kuvat ladataan heti, loput vasta lähellä näkymää
+        img.loading = eager ? "eager" : "lazy";
 
         let index = 0;
         img.addEventListener("error", () => {
@@ -221,7 +230,7 @@ if (animalsEl) {
         card.append(p);
     }
 
-    function createCard(item) {
+    function createCard(item, index) {
         const name = clean(item.name, "Nimetön eläin");
         const kind = clean(item.kind);
         const adopted = item.adopted === true;
@@ -233,7 +242,8 @@ if (animalsEl) {
 
         card.append(createImage(
             [own && own.src, clean(item.image)],
-            kind ? `${name}, ${kind}` : name
+            kind ? `${name}, ${kind}` : name,
+            index < 3
         ));
 
         const heading = document.createElement("h3");
@@ -287,7 +297,7 @@ if (animalsEl) {
         const term = searchInput.value.trim().toLowerCase();
         const visible = allItems.filter(item => searchText(item).includes(term));
 
-        animalsEl.replaceChildren(...visible.map(createCard));
+        animalsEl.replaceChildren(...visible.map((item, index) => createCard(item, index)));
 
         // Nappi pysyy näkyvissä latauksen ajan; se piilotetaan vasta, kun sivuja ei ole enää
         loadMoreBtn.hidden = !nextUrl;
@@ -429,6 +439,139 @@ if (customerBox) {
     }
 
     loadCustomer();
+}
+
+
+// =========================
+// UUTISET (etusivu)
+// =========================
+
+const newsEl = document.getElementById("news");
+
+if (newsEl) {
+
+    const NEWS_READ_KEY = "tassula-read-news";
+    const NEWS_COUNT = 3;
+
+    // Luetut uutiset muistetaan selaimessa (localStorage), myös uudelleenlatauksen jälkeen
+    function getReadIds() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(NEWS_READ_KEY));
+            return Array.isArray(saved) ? saved.map(String) : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveReadId(id) {
+        const ids = getReadIds();
+        if (!ids.includes(id)) ids.push(id);
+
+        try {
+            localStorage.setItem(NEWS_READ_KEY, JSON.stringify(ids));
+        } catch (error) {
+            // Tallennus ei onnistunut: uutinen pysyy luettuna vain tämän käynnin ajan
+        }
+    }
+
+    // 2026-12-07 -> 7.12.2026
+    function formatNewsDate(day) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(day));
+        return match ? `${Number(match[3])}.${Number(match[2])}.${match[1]}` : "";
+    }
+
+    function showNewsMessage(message) {
+        const p = document.createElement("p");
+        p.className = "news-status";
+        p.textContent = message;
+        newsEl.replaceChildren(p);
+    }
+
+    function setRead(article, button) {
+        article.dataset.read = "true";
+        button.textContent = "Luettu";
+        button.setAttribute("aria-disabled", "true");
+    }
+
+    function createNewsItem(item, isRead) {
+        const article = document.createElement("article");
+        article.className = "news-item";
+        article.dataset.id = String(item.id);
+        article.dataset.read = "false";
+
+        const dateText = formatNewsDate(item.date);
+        if (dateText) {
+            const dateLine = document.createElement("p");
+            dateLine.className = "news-date";
+
+            const time = document.createElement("time");
+            time.dateTime = String(item.date).slice(0, 10);
+            time.textContent = dateText;
+
+            dateLine.append(time);
+            article.append(dateLine);
+        }
+
+        // textContent: otsikko ja teksti näkyvät täsmälleen kuten rajapinta ne lähettää (esim. &)
+        const title = document.createElement("h3");
+        title.textContent = item.title === null || item.title === undefined ? "" : String(item.title);
+
+        const text = document.createElement("p");
+        text.textContent = item.text === null || item.text === undefined ? "" : String(item.text);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Merkitse luetuksi";
+
+        article.append(title, text, button);
+
+        if (isRead) setRead(article, button);
+
+        return article;
+    }
+
+    newsEl.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        const article = button.closest("[data-id]");
+        if (!article || article.dataset.read === "true") return;
+
+        saveReadId(article.dataset.id);
+        setRead(article, button);
+    });
+
+    async function loadNews() {
+        showNewsMessage("Ladataan uutisia…");
+
+        try {
+            const data = await fetchJson(buildUrl("/news"), showNewsMessage);
+
+            const list = Array.isArray(data) ? data : (data && data.items);
+
+            // Rajapinta antaa uusimman ensin: näytetään kolme ensimmäistä
+            const items = (Array.isArray(list) ? list : [])
+                .filter(item => item && item.id !== null && item.id !== undefined)
+                .slice(0, NEWS_COUNT);
+
+            if (items.length === 0) {
+                showNewsMessage("Ei uutisia juuri nyt.");
+                return;
+            }
+
+            const readIds = getReadIds();
+
+            newsEl.replaceChildren(
+                ...items.map(item => createNewsItem(item, readIds.includes(String(item.id))))
+            );
+
+        } catch (error) {
+            // Uutispalvelun virhe ei saa rikkoa muuta etusivua
+            showNewsMessage("Uutisia ei voitu ladata juuri nyt. Muu sivusto toimii normaalisti.");
+        }
+    }
+
+    loadNews();
 }
 
 
