@@ -431,3 +431,40 @@ button[aria-disabled="true"]:hover {
 .news-status {
     margin: 0;
 }
+
+
+/* Saavutettavuus: himmennetyn uutisen päiväys käyttää tekstiväriä, jotta kontrasti pysyy yli 4,5:1 */
+.news-item[data-read="true"] .news-date {
+    color: var(--color-text);
+}
+
+.form-note {
+    margin: 0 0 var(--space-medium);
+}
+
+
+/* Saavutettavuus (WCAG 1.4.11 ja 1.4.3): kenttien reunat ja vihjetekstit erottuvat */
+
+:root {
+    --color-input-border: #857662;
+    --color-placeholder: #6b6357;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-input-border: #9c8b74;
+        --color-placeholder: #b9ad9a;
+    }
+}
+
+input,
+select,
+textarea {
+    border-color: var(--color-input-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+}
